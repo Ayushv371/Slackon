@@ -115,7 +115,3 @@ python -m unittest -v test_slackon.py
 | `GET` | `/api/saved` | List saved messages |
 
 ---
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
