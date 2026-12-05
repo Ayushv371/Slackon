@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slackon — Slackon HQ</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="theme-light">
+  <div id="app" class="app-shell">
+    <!-- Top Global Header -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button id="btn-history-back" class="icon-btn top-icon" title="Back" aria-label="Back">
+          <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M12.7 4.3a1 1 0 0 1 0 1.4L8.4 10l4.3 4.3a1 1 0 0 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0z"/></svg>
+        </button>
+        <button id="btn-history-fwd" class="icon-btn top-icon" title="Forward" aria-label="Forward">
+          <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M7.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4L11.6 10 7.3 5.7a1 1 0 0 1 0-1.4z"/></svg>
+        </button>
+      </div>
+      <div class="top-bar-center">
+        <button id="btn-open-search" class="search-trigger" title="Search Slackon (Ctrl+K)">
+          <svg viewBox="0 0 20 20" width="15" height="15"><path fill="currentColor" d="M8.5 2a6.5 6.5 0 1 0 4.03 11.6l3.93 3.94a1 1 0 0 0 1.42-1.42l-3.94-3.93A6.5 6.5 0 0 0 8.5 2zm0 2a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
+          <span>Search Slackon HQ</span>
+          <kbd class="kbd-hint">Ctrl+K</kbd>
+        </button>
+      </div>
+      <div class="top-bar-right">
+        <button id="btn-theme-toggle" class="icon-btn top-icon" title="Toggle Dark/Light Theme" aria-label="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button id="btn-switch-user" class="persona-pill" title="Switch Demo User / Status">
+          <span id="top-user-avatar" class="mini-avatar">AR</span>
+          <span id="top-user-name">Alex Rivera</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3/4-Column Workspace Body -->
+    <div class="workspace-body">
+      <!-- Far-left Workspace Rail -->
+      <nav class="workspace-rail" aria-label="Workspace navigation">
+        <div class="rail-top">
+          <button class="ws-badge active" title="Slackon HQ">S</button>
+          <button class="rail-nav-btn active" data-nav="home" title="Home">
+            <svg viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M10 2.5L2.5 8.8V17a1 1 0 0 0 1 1h4.5v-5h4v5h4.5a1 1 0 0 0 1-1V8.8L10 2.5z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="rail-nav-btn" data-nav="dms" title="Direct Messages">
+            <svg viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M3 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7.5L4 17.5V14H5a2 2 0 0 1-2-2V4z"/></svg>
+            <span>DMs</span>
+          </button>
+          <button class="rail-nav-btn" data-nav="threads" title="Threads">
+            <svg viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v7a1.5 1.5 0 0 1-1.5 1.5H8l-4 3.5V13H4.5A1.5 1.5 0 0 1 3 11.5v-7z"/></svg>
+            <span>Threads</span>
+          </button>
+          <button class="rail-nav-btn" data-nav="saved" title="Later / Saved Items">
+            <svg viewBox="0 0 20 20" width="20" height="20"><path fill="currentColor" d="M5 3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14.5l-5-3-5 3V3z"/></svg>
+            <span>Later</span>
+          </button>
+        </div>
+        <div class="rail-bottom">
+          <button id="btn-rail-profile" class="rail-avatar-btn" title="Profile & Status">
+            <span id="rail-avatar" class="rail-avatar">AR</span>
+            <span id="rail-presence" class="presence-dot online"></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Channel & DM Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <button id="btn-workspace-menu" class="workspace-title-btn">
+            <span class="workspace-title">Slackon HQ</span>
+            <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z"/></svg>
+          </button>
+          <button id="btn-new-message" class="compose-circle-btn" title="New message">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M13.6 2.9a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L7.6 15.9l-4.1 1 1-4.1 9.1-9.9z"/></svg>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <!-- Quick Views -->
+          <div class="sidebar-quick-links">
+            <button class="sidebar-item" data-view="threads">
+              <span class="item-icon">💬</span>
+              <span class="item-label">Threads</span>
+            </button>
+            <button class="sidebar-item" data-view="saved">
+              <span class="item-icon">🔖</span>
+              <span class="item-label">Later</span>
+              <span id="saved-count-badge" class="badge hidden">0</span>
+            </button>
+          </div>
+
+          <!-- Channels Section -->
+          <div class="sidebar-section">
+            <div class="section-header">
+              <button id="btn-toggle-channels" class="section-toggle">
+                <span class="caret">▾</span>
+                <span>Channels</span>
+              </button>
+              <button id="btn-create-channel" class="section-add-btn" title="Create channel">+</button>
+            </div>
+            <div id="channels-list" class="section-list"></div>
+          </div>
+
+          <!-- Direct Messages Section -->
+          <div class="sidebar-section">
+            <div class="section-header">
+              <button id="btn-toggle-dms" class="section-toggle">
+                <span class="caret">▾</span>
+                <span>Direct messages</span>
+              </button>
+              <button id="btn-new-dm" class="section-add-btn" title="New direct message">+</button>
+            </div>
+            <div id="dms-list" class="section-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Chat Pane -->
+      <main class="main-pane">
+        <div class="channel-header">
+          <div class="channel-header-left">
+            <h1 id="channel-title" class="channel-title"># general</h1>
+            <span id="channel-topic" class="channel-topic"></span>
+          </div>
+          <div class="channel-header-right">
+            <button id="btn-pinned-drawer" class="header-pill-btn" title="Pinned messages">
+              <span>📌</span>
+              <span id="pinned-count">0</span>
+            </button>
+            <button id="btn-channel-members" class="header-pill-btn" title="Channel members">
+              <div id="header-avatar-stack" class="avatar-stack"></div>
+              <span id="member-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Messages Banner/Popover -->
+        <div id="pinned-panel" class="pinned-panel hidden">
+          <div class="pinned-panel-header">
+            <strong>📌 Pinned messages</strong>
+            <button id="btn-close-pinned" class="icon-btn">✕</button>
+          </div>
+          <div id="pinned-list" class="pinned-list"></div>
+        </div>
+
+        <!-- Message Feed -->
+        <div id="messages-container" class="messages-container">
+          <div id="messages-list" class="messages-list"></div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="typing-indicator"></div>
+
+        <!-- Message Composer -->
+        <div id="composer-wrapper" class="composer-wrapper">
+          <div class="composer-box">
+            <div class="composer-toolbar">
+              <button class="fmt-btn" data-fmt="bold" title="Bold"><b>B</b></button>
+              <button class="fmt-btn" data-fmt="italic" title="Italic"><i>I</i></button>
+              <button class="fmt-btn" data-fmt="code" title="Inline code">&lt;/&gt;</button>
+              <button class="fmt-btn" data-fmt="codeblock" title="Code block">{ }</button>
+              <button class="fmt-btn" data-fmt="list" title="Bulleted list">• List</button>
+            </div>
+            <div class="composer-input-wrap">
+              <textarea id="main-composer-input" class="composer-textarea" rows="1" placeholder="Message #general"></textarea>
+              <div id="mention-popup" class="mention-popup hidden"></div>
+            </div>
+            <div class="composer-footer">
+              <div class="composer-footer-left">
+                <button id="btn-composer-emoji" class="icon-btn composer-icon" title="Add emoji">😊</button>
+                <button id="btn-composer-mention" class="icon-btn composer-icon" title="Mention someone">@</button>
+              </div>
+              <div class="composer-footer-right">
+                <button id="btn-send-message" class="send-btn" disabled title="Send message (Enter)">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M2.5 3.2a.7.7 0 0 1 .9-.6l14 6.7a.7.7 0 0 1 0 1.3l-14 6.7a.7.7 0 0 1-.9-.8l1.2-4.8 7.8-1.7-7.8-1.7L2.5 3.2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Thread / Details Drawer -->
+      <aside id="thread-drawer" class="thread-drawer hidden">
+        <div class="thread-header">
+          <div class="thread-header-title">
+            <strong>Thread</strong>
+            <span id="thread-channel-subtitle" class="thread-subtitle"></span>
+          </div>
+          <button id="btn-close-thread" class="icon-btn" title="Close thread">✕</button>
+        </div>
+        <div id="thread-messages" class="thread-messages"></div>
+        <div class="thread-composer-wrap">
+          <div class="composer-box compact">
+            <textarea id="thread-composer-input" class="composer-textarea" rows="2" placeholder="Reply in thread..."></textarea>
+            <div class="composer-footer">
+              <div class="composer-footer-left">
+                <button id="btn-thread-emoji" class="icon-btn composer-icon" title="Add emoji">😊</button>
+              </div>
+              <div class="composer-footer-right">
+                <button id="btn-send-thread" class="send-btn" disabled title="Reply">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path fill="currentColor" d="M2.5 3.2a.7.7 0 0 1 .9-.6l14 6.7a.7.7 0 0 1 0 1.3l-14 6.7a.7.7 0 0 1-.9-.8l1.2-4.8 7.8-1.7-7.8-1.7L2.5 3.2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Shared Emoji Picker Popover -->
+  <div id="emoji-popover" class="emoji-popover hidden"></div>
+
+  <!-- Search Modal -->
+  <div id="modal-search" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="search-modal-input-row">
+        <span class="search-modal-icon">🔍</span>
+        <input id="search-modal-input" type="text" placeholder="Search messages, channels, and people in Slackon HQ..." autocomplete="off" />
+        <button id="btn-close-search" class="icon-btn">Esc</button>
+      </div>
+      <div id="search-modal-results" class="search-modal-results">
+        <div class="search-empty-hint">Type to search across all channels, DMs, and teammates.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Channel Modal -->
+  <div id="modal-create-channel" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Create a channel</h2>
+        <button class="icon-btn modal-close" data-close="modal-create-channel">✕</button>
+      </div>
+      <form id="form-create-channel" class="modal-body">
+        <label class="field-label">
+          <span>Name</span>
+          <div class="prefix-input">
+            <span id="new-channel-prefix">#</span>
+            <input id="input-channel-name" type="text" placeholder="e.g. product-launch" required maxlength="40" />
+          </div>
+        </label>
+        <label class="field-label">
+          <span>Description <small>(optional)</small></span>
+          <input id="input-channel-desc" type="text" placeholder="What's this channel about?" maxlength="120" />
+        </label>
+        <label class="toggle-row">
+          <input id="input-channel-private" type="checkbox" />
+          <span>Make private — only invited members can view</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary modal-close" data-close="modal-create-channel">Cancel</button>
+          <button type="submit" class="btn-primary">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New DM Modal -->
+  <div id="modal-new-dm" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>New direct message</h2>
+        <button class="icon-btn modal-close" data-close="modal-new-dm">✕</button>
+      </div>
+      <div id="dm-user-picker" class="modal-body user-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- Profile / Switch User Modal -->
+  <div id="modal-profile" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Profile &amp; Workspace Persona</h2>
+        <button class="icon-btn modal-close" data-close="modal-profile">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="profile-section">
+          <label class="field-label">
+            <span>Presence</span>
+            <select id="select-presence">
+              <option value="online">🟢 Active</option>
+              <option value="away">🟡 Away</option>
+              <option value="dnd">⛔ Do not disturb</option>
+            </select>
+          </label>
+          <div class="status-row">
+            <input id="input-status-emoji" type="text" maxlength="4" placeholder="💬" class="emoji-short-input" />
+            <input id="input-status-text" type="text" maxlength="60" placeholder="What's your status?" />
+            <button id="btn-save-status" class="btn-primary">Save</button>
+          </div>
+        </div>
+        <hr class="modal-divider" />
+        <div class="profile-section">
+          <div class="field-label"><span>Switch Active User (for multi-user testing)</span></div>
+          <div id="persona-switcher-list" class="user-picker-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
