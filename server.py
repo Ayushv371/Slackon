@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import queue
 import threading
 import time
@@ -404,8 +405,10 @@ def create_server(host: str = "127.0.0.1", port: int = 8765, db_path: Path | str
 
 
 def main() -> None:
-    server = create_server("127.0.0.1", 8765)
-    print("Slackon server running at http://127.0.0.1:8765")
+    port = int(os.environ.get("PORT", "8765"))
+    host = os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
+    server = create_server(host, port)
+    print(f"Slackon server running at http://{host}:{port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

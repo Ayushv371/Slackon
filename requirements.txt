@@ -1,0 +1,1 @@
+# Slackon uses Python 3.12 standard library only (no third-party packages required).
