@@ -56,7 +56,7 @@ A full-stack, real-time **Slack clone** built with Python 3.12 (standard library
 ### Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/slackon.git
+   git clone https://github.com/Ayushv371/slackon.git
    cd slackon
    ```
 2. Start the server:
